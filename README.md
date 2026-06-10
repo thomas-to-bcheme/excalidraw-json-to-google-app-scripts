@@ -138,10 +138,7 @@ The Claude Code session used these prompt engineering patterns:
 | **Hiring manager framing** | Diagram content | Each diagram structured as Problem → Architecture → Outcome with business metrics |
 
 ## Workflow Critique
-
-### Rating: 7/10
-
-Good for a single-session design sprint. The programmatic approach and structured Q&A were the right calls. Significant gaps remain in visual QA and maintainability.
+Good for a single-session design sprint with a programmatic approach and structured Q&A. Significant gaps remain in visual QA and maintainability.
 
 ### Strengths
 
@@ -165,14 +162,6 @@ Good for a single-session design sprint. The programmatic approach and structure
 | 5 | **No CI/CD pipeline** — diagrams are not regenerated automatically when the resume or generator script changes. | Low | Documented the manual regeneration workflow in the SOP. A GitHub Actions workflow could run the generator on push and validate output. |
 | 6 | **Single-session, no checkpoint commits** — all work was done in one session. A crash would have lost everything. | Low | Mitigated by the plan file (recoverable design intent) and the generator script (deterministic re-execution). Future sessions should commit after each phase. |
 | 7 | **Arrow labels use midpoint positioning** — labels placed at the geometric midpoint between start and end may overlap with nodes in dense diagrams (especially #5 WebSocket with fan-out arrows). | Medium | The generator offsets labels 18px above the midpoint. Dense diagrams (#5, #8) should be visually reviewed and labels repositioned manually if needed. |
-
-### Improvements Not Implemented (Backlog)
-
-1. **Headless Excalidraw renderer** — Use `@excalidraw/utils` in Node.js to render PNG/SVG exports without a browser, enabling automated visual regression testing.
-2. **GitHub Actions workflow** — Regenerate diagrams on push to `docs/resume.md` or `scripts/generate_architecture_diagrams.py`, with PNG export artifacts.
-3. **Unit tests** — Assert element counts, color hex values, bound text relationships, and arrow binding integrity per diagram function.
-4. **Slide template** — Pre-build a Google Slides template with title slide, color legend slide, and placeholder layouts so the GAS script populates a polished deck rather than blank slides.
-5. **Interactive diagram** — Render Mermaid or D3.js versions for the portfolio website, with clickable nodes linking to project repos.
 
 ## How to View
 
